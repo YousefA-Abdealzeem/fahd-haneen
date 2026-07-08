@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+
+<html class="dark" dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>فهد و حنين | دعوة زفاف</title>
+<meta name="description" content="يسعدنا دعوتكم لحضور حفل زفاف فهد و حنين - 24 يوليو 2026"/>
+
+<!-- Favicon / browser tab icon -->
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"/>
+<link rel="icon" type="image/png" sizes="180x180" href="favicon-180.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="favicon-180.png"/>
+
+<!-- Link preview when the URL is shared (WhatsApp, Facebook, Twitter/X, etc.) -->
+<!-- NOTE: replace https://yourdomain.com below with the real address once the site is hosted, -->
+<!-- most apps require an absolute (https://...) image URL to show a preview, a relative path won't always work -->
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="فهد و حنين | دعوة زفاف"/>
+<meta property="og:description" content="يسعدنا دعوتكم لحضور حفل زفافنا المبارك - 24 يوليو 2026"/>
+<meta property="og:image" content="https://yourdomain.com/logo-square.png"/>
+<meta property="og:url" content="https://yourdomain.com/"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="فهد و حنين | دعوة زفاف"/>
+<meta name="twitter:description" content="يسعدنا دعوتكم لحضور حفل زفافنا المبارك - 24 يوليو 2026"/>
+<meta name="twitter:image" content="https://yourdomain.com/logo-square.png"/>
+
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&amp;family=IBM+Plex+Sans+Arabic:wght@300;400;600;700&amp;family=Playfair+Display:ital,wght@0,400..900;1,400..900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100..900&amp;family=Playfair+Display:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<style>
+        :root {
+            --primary-gold: #c19c55;
+            --bg-obsidian: #090909;
+        }
+
+        body {
+            background-color: var(--bg-obsidian);
+            color: #e2e2e2;
+            font-family: 'IBM Plex Sans Arabic', sans-serif;
+            overflow-x: hidden;
+        }
+
+.h-screen{
+    background-image: linear-gradient(rgba(9,9,9,0.55), rgba(9,9,9,0.6)), url('assets/images/1.jpeg');
+    background-position: center;
+    background-size: cover;
+}
+
+
+.footer-sec {
+    background-image: linear-gradient(rgba(9,9,9,0.55), rgba(9,9,9,0.6)), url('assets/images/2.jpeg') !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-size: cover !important;
+
+}
+
+        .font-aref { font-family: 'Aref Ruqaa', serif; }
+        .font-playfair { font-family: 'Playfair Display', serif; }
+
+        .glass-card {
+            background: rgba(30, 32, 32, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(193, 156, 85, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        .gold-glow {
+            box-shadow: 0 0 30px rgba(193, 156, 85, 0.15);
+        }
+
+        .text-gold-gradient {
+            background: linear-gradient(to bottom right, #f3e2ae, #c19c55);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-on-surface-variant { color: var(--on-surface-variant, #d1c5b4); 
+            padding-top: 0.60rem !important; padding-bottom: 0.25rem;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        .timeline-line {
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--primary-gold), transparent);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--bg-obsidian); }
+        ::-webkit-scrollbar-thumb { background: var(--primary-gold); border-radius: 10px; }
+
+        .reveal-up { opacity: 0; transform: translateY(40px); }
+
+        /* Curtain intro */
+        html.lock-scroll, body.lock-scroll { overflow: hidden !important; height: 100vh; touch-action: none; }
+        body.lock-scroll { position: fixed; width: 100%; }
+
+        .curtain-container { perspective: 1400px; background-color: var(--bg-obsidian); }
+        .curtain-panel {
+            background-color: #111111;
+            background-image: linear-gradient(90deg, rgba(9,9,9,0.97) 0%, rgba(20,20,18,0.25) 20%, rgba(255,255,255,0.01) 50%, rgba(20,20,18,0.25) 80%, rgba(9,9,9,0.97) 100%);
+            box-shadow: inset 0 0 120px rgba(0,0,0,0.95);
+            transform-origin: top center; will-change: transform;
+        }
+        .curtain-hem {
+            background: linear-gradient(to bottom, transparent, var(--primary-gold), transparent);
+            box-shadow: 0 0 15px rgba(193, 156, 85, 0.5);
+        }
+        .stage-glow {
+            background: radial-gradient(circle at center, rgba(193,156,85,0.25) 0%, rgba(9,9,9,0) 70%);
+            mix-blend-mode: plus-lighter; opacity: 0;
+        }
+        .entry-text { opacity: 0; transform: translateY(20px); }
+
+        @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .animate-spin-slow { animation: spin-slow 6s linear infinite; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "background": "#121414",
+                        "on-surface-variant": "#d1c5b4",
+                        "primary": "#e9c176",
+                        "primary-container": "#c19c55",
+                        "surface-container-lowest": "#0c0f0f",
+                        "outline-variant": "#4e4639",
+                    },
+                    spacing: {
+                        "gutter": "24px",
+                        "stack-xl": "80px",
+                        "stack-md": "40px",
+                        "stack-sm": "16px",
+                    },
+                    fontFamily: {
+                        "display-lg": ["Playfair Display"],
+                        "headline-md": ["Playfair Display"],
+                        "body-md": ["IBM Plex Sans Arabic"],
+                        "label-caps": ["IBM Plex Sans Arabic"],
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+</head>
+<body class="antialiased lock-scroll">
+<audio id="weddingMusic" loop>
+<source src="Albumaty.Com_shyryn_ya_lylt_byda.mp3" type="audio/mpeg"/>
+</audio>
+
+<!-- ==================== CURTAIN ENTRY ==================== -->
+<div id="curtainLayer" class="fixed inset-0 z-[200] flex curtain-container overflow-hidden pointer-events-auto" style="direction:ltr;">
+<div id="centerGlow" class="absolute inset-0 stage-glow z-[90]"></div>
+
+<div class="curtain-panel curtain-left w-1/2 h-full relative z-[100] flex items-center justify-end">
+<div class="absolute right-0 top-0 bottom-0 w-[2px] md:w-[3px] curtain-hem"></div>
+</div>
+<div class="curtain-panel curtain-right w-1/2 h-full relative z-[100] flex items-center justify-start">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] md:w-[3px] curtain-hem"></div>
+</div>
+
+<div id="entryContent" class="absolute inset-0 flex flex-col items-center justify-center z-[101] text-center px-6" style="direction:rtl;">
+<div class="relative p-8 md:p-16 glass-card rounded-[32px] max-w-xl w-full mx-4">
+<p class="font-aref text-primary text-4xl md:text-5xl mb-6 entry-text">فهد &amp; حنين</p>
+<div class="w-16 h-[1px] bg-primary/40 mx-auto mb-6 entry-text"></div>
+<p class="font-body-md text-on-surface-variant text-base md:text-lg mb-10 entry-text tracking-wide">يسعدنا دعوتكم لحضور حفل زفافنا المبارك</p>
+<button id="openInviteBtn" class="entry-text px-12 py-4 bg-primary text-on-primary rounded-full font-bold text-lg hover:gold-glow transition-all active:scale-95 duration-300">
+                افتح الدعوة
+            </button>
+</div>
+</div>
+</div>
+
+<!-- Global Background Shader -->
+<div class="fixed inset-0 z-0">
+<!-- STITCH_SHADER_START:ANIMATION_1 class="absolute inset-0 w-full h-full opacity-40" -->
+<div class="absolute inset-0 w-full h-full opacity-40" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_1" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_1');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform vec2 u_mouse;
+varying vec2 v_texCoord;
+
+float noise(vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void main() {
+    vec2 uv = v_texCoord;
+    vec2 center = u_mouse / u_resolution;
+    if(u_mouse.x == 0.0) center = vec2(0.5);
+
+    // Deep luxury background color
+    vec3 color = vec3(0.035, 0.035, 0.035);
+
+    // Golden glow following mouse
+    float dist = length(uv - center);
+    float glow = 0.08 / (dist + 0.3);
+    color += vec3(0.75, 0.6, 0.3) * glow * 0.4;
+
+    // Animated particle-like noise
+    float n = noise(uv + u_time * 0.05);
+    if (n > 0.995) {
+        float spark = sin(u_time * 2.0 + n * 10.0) * 0.5 + 0.5;
+        color += vec3(0.9, 0.8, 0.5) * spark;
+    }
+
+    // Soft light leaks / blurred circles
+    float circle1 = length(uv - vec2(0.2, 0.8) + vec2(sin(u_time*0.5)*0.1));
+    color += vec3(0.15, 0.1, 0.05) * (0.1 / (circle1 + 0.4));
+    
+    float circle2 = length(uv - vec2(0.8, 0.2) + vec2(cos(u_time*0.4)*0.1));
+    color += vec3(0.1, 0.08, 0.05) * (0.1 / (circle2 + 0.4));
+
+    gl_FragColor = vec4(color, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_1 -->
+</div>
+<!-- Music Player -->
+<div class="fixed bottom-24 left-6 z-[60] group">
+<button class="w-14 h-14 rounded-full glass-card flex items-center justify-center text-primary hover:scale-110 transition-all duration-500 border-primary/40 active:scale-90" id="musicToggle">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">music_note</span>
+</button>
+<div class="absolute bottom-full left-1/2 -translate-x-1/2 mb-4 whitespace-nowrap bg-primary-container text-on-primary px-3 py-1 rounded text-xs font-bold opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+            تشغيل الموسيقى
+        </div>
+</div>
+
+<main class="relative z-10">
+<!-- Hero Section -->
+<section class="h-screen w-full flex flex-col items-center justify-center text-center px-gutter relative overflow-hidden" id="home">
+<div class="space-y-8 reveal-up" id="hero-content">
+<p class="font-label-caps tracking-[0.3em] text-primary uppercase mb-4">Wedding Invitation</p>
+<h1 class="text-[80px] md:text-[140px] font-aref text-gold-gradient leading-none drop-shadow-2xl">
+                    فهد ♡ حنين
+                </h1>
+<div class="max-w-2xl mx-auto space-y-6">
+<h2 class="text-2xl md:text-3xl font-headline-md text-on-surface-variant">يسرنا دعوتكم لمشاركتنا فرحة زفافنا</h2>
+<p class="text-lg font-body-md text-on-surface-variant/80">بكل الحب والسعادة... يسعدنا أن تكونوا جزءًا من أجمل يوم في حياتنا</p>
+</div>
+</div>
+<!-- Animated Heart -->
+<div class="mt-16 animate-pulse">
+<span class="material-symbols-outlined text-primary text-4xl" style="font-variation-settings: 'FILL' 1;">favorite</span>
+</div>
+<!-- Scroll Indicator -->
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
+<span class="text-[10px] uppercase tracking-widest">Scroll</span>
+<div class="w-[1px] h-12 bg-gradient-to-b from-primary to-transparent"></div>
+</div>
+</section>
+<!-- Countdown Section -->
+<section class="py-stack-xl px-gutter max-w-5xl mx-auto">
+<div class="glass-card rounded-[40px] p-12 text-center reveal-up">
+<h3 class="font-headline-md text-primary mb-12">العد التنازلي لليلة العمر</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8" id="countdown">
+<div class="space-y-2">
+<div class="text-5xl md:text-7xl font-playfair text-gold-gradient font-light" id="days">00</div>
+<div class="text-sm font-label-caps text-on-surface-variant">أيام</div>
+</div>
+<div class="space-y-2">
+<div class="text-5xl md:text-7xl font-playfair text-gold-gradient font-light" id="hours">00</div>
+<div class="text-sm font-label-caps text-on-surface-variant">ساعات</div>
+</div>
+<div class="space-y-2">
+<div class="text-5xl md:text-7xl font-playfair text-gold-gradient font-light" id="minutes">00</div>
+<div class="text-sm font-label-caps text-on-surface-variant">دقائق</div>
+</div>
+<div class="space-y-2">
+<div class="text-5xl md:text-7xl font-playfair text-gold-gradient font-light" id="seconds">00</div>
+<div class="text-sm font-label-caps text-on-surface-variant">ثوانٍ</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Details Section -->
+<section class="py-stack-xl px-gutter max-w-7xl mx-auto grid md:grid-cols-3 gap-8" id="events">
+<div class="glass-card rounded-3xl p-8 flex flex-col items-center text-center reveal-up hover:border-primary/50 transition-colors group">
+<span class="material-symbols-outlined text-primary text-5xl mb-6 group-hover:scale-110 transition-transform">calendar_month</span>
+<h4 class="font-headline-sm text-primary mb-2">التاريخ</h4>
+<p class="text-xl font-body-lg">24 يوليو 2026</p>
+<p class="text-on-surface-variant">يوم الجمعة</p>
+</div>
+<div class="glass-card rounded-3xl p-8 flex flex-col items-center text-center reveal-up hover:border-primary/50 transition-colors group" style="transition-delay: 100ms">
+<span class="material-symbols-outlined text-primary text-5xl mb-6 group-hover:scale-110 transition-transform">schedule</span>
+<h4 class="font-headline-sm text-primary mb-2">الوقت</h4>
+<p class="text-xl font-body-lg">8:00 مساءً</p>
+<p class="text-on-surface-variant">حضوركم يشرفنا</p>
+</div>
+<div class="glass-card rounded-3xl p-8 flex flex-col items-center text-center reveal-up hover:border-primary/50 transition-colors group" style="transition-delay: 200ms">
+<span class="material-symbols-outlined text-primary text-5xl mb-6 group-hover:scale-110 transition-transform">location_on</span>
+<h4 class="font-headline-sm text-primary mb-2">المكان</h4>
+<p class="text-xl font-body-lg">دار الحرب الإلكترونية</p>
+<button class="mt-6 px-6 py-2 bg-primary text-on-primary rounded-full font-bold text-sm hover:gold-glow transition-all active:scale-95">عرض الموقع</button>
+</div>
+</section>
+<!-- Quote Section -->
+<section class="py-stack-xl px-gutter text-center bg-surface-container-low/30 backdrop-blur-sm" id="favorites">
+<div class="max-w-3xl mx-auto reveal-up">
+<span class="material-symbols-outlined text-primary/40 text-6xl mb-4">format_quote</span>
+<h2 class="text-3xl md:text-5xl font-aref text-primary leading-relaxed">
+                    "جمع الله بين قلبينا بالمودة والرحمة... فاجتمعت أرواحنا في ميثاق غليظ"
+                </h2>
+</div>
+</section>
+<!-- Love Story Timeline -->
+<section class="py-stack-xl px-gutter max-w-4xl mx-auto" id="story">
+<h2 class="font-headline-md text-primary text-center mb-16 reveal-up">قصتنا باختصار</h2>
+<div class="relative">
+<div class="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 timeline-line"></div>
+<!-- Event 1 -->
+<div class="relative mb-24 reveal-up">
+<div class="md:flex items-center justify-between w-full">
+<div class="md:w-[45%] md:text-left text-center mb-4 md:mb-0">
+<div class="glass-card p-6 rounded-2xl inline-block">
+<h5 class="text-primary font-bold">اللقاء الأول</h5>
+<p class="text-sm text-on-surface-variant">مارس 2024</p>
+</div>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-background z-20"></div>
+<div class="md:w-[45%] md:pr-12 text-right">
+<p class="text-on-surface-variant">حيث بدأت الحكاية بصدفة جميلة لم تكن في الحسبان.</p>
+</div>
+</div>
+</div>
+<!-- Event 2 -->
+<div class="relative mb-24 reveal-up">
+<div class="md:flex flex-row-reverse items-center justify-between w-full">
+<div class="md:w-[45%] md:text-right text-center mb-4 md:mb-0">
+<div class="glass-card p-6 rounded-2xl inline-block">
+<h5 class="text-primary font-bold">الخطوبة</h5>
+<p class="text-sm text-on-surface-variant">سبتمبر 2024</p>
+</div>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-background z-20"></div>
+<div class="md:w-[45%] md:pl-12 text-left">
+<p class="text-on-surface-variant">إعلان العهد أمام الجميع ببدء رحلة الحياة معاً.</p>
+</div>
+</div>
+</div>
+<!-- Event 3 -->
+<div class="relative reveal-up">
+<div class="md:flex items-center justify-between w-full">
+<div class="md:w-[45%] md:text-left text-center mb-4 md:mb-0">
+<div class="glass-card p-6 rounded-2xl inline-block">
+<h5 class="text-primary font-bold">يوم الزفاف</h5>
+<p class="text-sm text-on-surface-variant">يوليو 2026</p>
+</div>
+</div>
+<div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 bg-primary rounded-full border-4 border-background z-20"></div>
+<div class="md:w-[45%] md:pr-12 text-right">
+<p class="text-on-surface-variant">اكتمال الحلم ولقاء الأحبة في ليلة من العمر.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+
+</main>
+<!-- Footer -->
+<footer class="footer-sec w-full pt-stack-xl pb-stack-md flex flex-col items-center gap-stack-sm w-full px-gutter text-center border-t border-outline-variant relative z-10 glass-card">
+<div class="font-display-lg text-primary text-3xl mb-4">فهد و حنين</div>
+<p class="text-body-md text-on-surface-variant">© ٢٠٢٦ فهد و حنين. بكل حب.</p>
+</footer>
+<!-- Bottom Nav Bar -->
+<nav class="fixed bottom-6 left-0 right-0 z-50 flex flex-row-reverse justify-around items-center px-4 py-2 max-w-md mx-auto bg-surface-container-lowest/60 backdrop-blur-xl border border-primary/20 rounded-full shadow-[0_20px_50px_rgba(193,156,85,0.15)]">
+<a class="bg-primary text-on-primary rounded-full p-3 scale-110 duration-500 ease-out" href="#home">
+<span class="material-symbols-outlined">home</span>
+</a>
+<a class="text-on-surface-variant p-3 hover:bg-primary-container/20 rounded-full transition-all" href="#favorites">
+<span class="material-symbols-outlined">favorite</span>
+</a>
+<a class="text-on-surface-variant p-3 hover:bg-primary-container/20 rounded-full transition-all" href="#events">
+<span class="material-symbols-outlined">event_note</span>
+</a>
+</nav>
+<!-- Designer Section -->
+<section class="relative z-10 py-12 px-gutter flex flex-col items-center justify-center border-t border-primary/5">
+<div class="glass-card rounded-2xl p-6 flex items-center gap-4 max-w-xs hover:border-primary/40 transition-all cursor-pointer group" onclick="window.location.href='tel:01050202407'">
+<div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">code</span>
+</div>
+<div>
+<p class="text-xs text-primary font-label-caps mb-1">Developed By</p>
+<h6 class="font-bold text-on-surface group-hover:text-primary transition-colors">Eng. Yousef Alian</h6>
+<p class="text-[10px] text-on-surface-variant">Frontend Developer • 01050202407</p>
+</div>
+</div>
+</section>
+<script>
+        // Initialize Lenis for smooth scroll
+        const lenis = new Lenis();
+        lenis.stop();
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Smooth, eased scrolling between sections for every in-page link
+        // (bottom nav, "view location" buttons, etc.) instead of an instant jump.
+        document.querySelectorAll('a[href^="#"]').forEach((link) => {
+            link.addEventListener('click', (e) => {
+                const id = link.getAttribute('href');
+                const target = document.querySelector(id);
+                if (!target) return;
+                e.preventDefault();
+                lenis.scrollTo(target, {
+                    duration: 1.6,
+                    easing: (t) => 1 - Math.pow(1 - t, 4) // smooth ease-out
+                });
+            });
+        });
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Curtain intro reveal + open handler
+        const audio = document.getElementById('weddingMusic');
+        const openInviteBtn = document.getElementById('openInviteBtn');
+        const curtainLayer = document.getElementById('curtainLayer');
+        let invitationOpened = false;
+
+        gsap.to(".entry-text", { y: 0, opacity: 1, stagger: 0.15, duration: 1.2, ease: "power4.out", delay: 0.3 });
+
+        openInviteBtn.addEventListener('click', () => {
+            invitationOpened = true;
+            document.documentElement.classList.remove('lock-scroll');
+            document.body.classList.remove('lock-scroll');
+            lenis.start();
+
+            audio.volume = 0.4;
+            audio.play().then(() => { isPlaying = true; updateMusicIcon(); }).catch(e => console.log(e));
+
+            const openTl = gsap.timeline({ onComplete: () => { curtainLayer.style.display = 'none'; } });
+            openTl.to("#entryContent", { opacity: 0, duration: .5, ease: "power3.out" });
+            openTl.to("#centerGlow", { opacity: 1, duration: 1, scale: 1.4 }, "<");
+            openTl.to(".curtain-left", { xPercent: -105, skewX: 4, scaleX: .95, duration: 2.2, ease: "power4.inOut" }, "open");
+            openTl.to(".curtain-right", { xPercent: 105, skewX: -4, scaleX: .95, duration: 2.2, ease: "power4.inOut" }, "open");
+        });
+
+        window.addEventListener("wheel", function (e) { if (!invitationOpened) e.preventDefault(); }, { passive: false });
+        window.addEventListener("touchmove", function (e) { if (!invitationOpened) e.preventDefault(); }, { passive: false });
+
+        // Reveal animations
+        const reveals = document.querySelectorAll('.reveal-up');
+        reveals.forEach((el) => {
+            gsap.to(el, {
+                scrollTrigger: {
+                    trigger: el,
+                    start: "top 85%",
+                    toggleActions: "play none none none"
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1.2,
+                ease: "power4.out"
+            });
+        });
+
+        // Hero reveal
+        gsap.to("#hero-content", {
+            opacity: 1,
+            y: 0,
+            duration: 2,
+            ease: "expo.out",
+            delay: 0.5
+        });
+
+        // Countdown Logic
+        const targetDate = new Date("July 24, 2026 20:00:00").getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerHTML = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerHTML = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerHTML = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerHTML = seconds.toString().padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(countdownInterval);
+                document.getElementById("countdown").innerHTML = "لقد حانت الليلة المنتظرة!";
+            }
+        }
+
+        const countdownInterval = setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Music Toggle Micro-interaction
+        let isPlaying = false;
+        const musicBtn = document.getElementById('musicToggle');
+        function updateMusicIcon() {
+            const icon = musicBtn.querySelector('.material-symbols-outlined');
+            if (isPlaying) {
+                icon.innerText = 'music_off';
+                musicBtn.classList.add('animate-spin-slow');
+            } else {
+                icon.innerText = 'music_note';
+                musicBtn.classList.remove('animate-spin-slow');
+            }
+        }
+        musicBtn.addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                audio.play().catch(e => console.log(e));
+            } else {
+                audio.pause();
+            }
+            updateMusicIcon();
+        });
+
+        // Magnetic Button Effect
+        const magneticBtns = document.querySelectorAll('button');
+        magneticBtns.forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                gsap.to(btn, {
+                    x: x * 0.3,
+                    y: y * 0.3,
+                    duration: 0.3,
+                    ease: "power2.out"
+                });
+            });
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, {
+                    x: 0,
+                    y: 0,
+                    duration: 0.5,
+                    ease: "elastic.out(1, 0.3)"
+                });
+            });
+        });
+    </script>
+</body></html>
